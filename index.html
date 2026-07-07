@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý thu - chi nội bộ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <h1>Quản lý thu – chi</h1>
+      <p>Phần mềm nội bộ theo dự án, cá nhân, chứng từ và số dư quỹ</p>
+      <input id="loginEmail" type="email" placeholder="Email" value="admin@congty.vn" />
+      <input id="loginPassword" type="password" placeholder="Mật khẩu" value="123456" />
+      <button onclick="login()">Đăng nhập</button>
+      <small>Tài khoản mẫu: admin@congty.vn / 123456</small>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <h2>THU – CHI</h2>
+      <button class="nav active" onclick="showPage('dashboard', this)">Tổng quan</button>
+      <button class="nav" onclick="showPage('transactions', this)">Thu / Chi</button>
+      <button class="nav" onclick="showPage('projects', this)">Dự án</button>
+      <button class="nav" onclick="showPage('people', this)">Cá nhân</button>
+      <button class="nav" onclick="showPage('reports', this)">Báo cáo</button>
+      <button class="nav" onclick="showPage('settings', this)">Cài đặt</button>
+      <button class="logout" onclick="logout()">Đăng xuất</button>
+    </aside>
+
+    <main class="main">
+      <section id="dashboard" class="page active-page">
+        <h1>Tổng quan quỹ</h1>
+        <div class="cards">
+          <div class="card"><span>Tổng tiền vào</span><strong id="totalIncome">0</strong></div>
+          <div class="card"><span>Tổng tiền ra</span><strong id="totalExpense">0</strong></div>
+          <div class="card"><span>Số dư quỹ</span><strong id="balance">0</strong></div>
+          <div class="card"><span>Giao dịch</span><strong id="transactionCount">0</strong></div>
+        </div>
+        <h2>Giao dịch gần đây</h2>
+        <div id="recentTransactions"></div>
+      </section>
+
+      <section id="transactions" class="page">
+        <div class="header-row">
+          <h1>Phiếu thu / phiếu chi</h1>
+          <button onclick="openTransactionForm()">+ Thêm giao dịch</button>
+        </div>
+        <div class="filters">
+          <select id="filterType" onchange="renderTransactions()">
+            <option value="">Tất cả loại</option>
+            <option value="income">Phiếu thu</option>
+            <option value="expense">Phiếu chi</option>
+          </select>
+          <select id="filterProject" onchange="renderTransactions()"></select>
+          <select id="filterPerson" onchange="renderTransactions()"></select>
+          <input id="searchText" placeholder="Tìm nội dung..." oninput="renderTransactions()" />
+        </div>
+        <div id="transactionTable"></div>
+      </section>
+
+      <section id="projects" class="page">
+        <div class="header-row">
+          <h1>Dự án</h1>
+          <button onclick="openProjectForm()">+ Thêm dự án</button>
+        </div>
+        <div id="projectTable"></div>
+      </section>
+
+      <section id="people" class="page">
+        <div class="header-row">
+          <h1>Cá nhân</h1>
+          <button onclick="openPersonForm()">+ Thêm cá nhân</button>
+        </div>
+        <div id="personTable"></div>
+      </section>
+
+      <section id="reports" class="page">
+        <h1>Báo cáo</h1>
+        <div class="report-actions">
+          <button onclick="exportCSV()">Xuất Excel CSV</button>
+          <button onclick="printReport()">In / Lưu PDF</button>
+        </div>
+        <div class="report-grid">
+          <div>
+            <h2>Theo dự án</h2>
+            <div id="projectReport"></div>
+          </div>
+          <div>
+            <h2>Theo cá nhân</h2>
+            <div id="personReport"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings" class="page">
+        <h1>Cài đặt dữ liệu</h1>
+        <p>Dữ liệu đang lưu trong trình duyệt bằng LocalStorage. Có thể xuất/nhập dữ liệu để sao lưu.</p>
+        <button onclick="backupData()">Tải file sao lưu JSON</button>
+        <input type="file" id="restoreFile" accept=".json" onchange="restoreData(event)" />
+        <button class="danger" onclick="clearAllData()">Xóa toàn bộ dữ liệu</button>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close" onclick="closeModal()">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
